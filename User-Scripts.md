@@ -4,8 +4,80 @@ To access privileged APIs, the user script must execute in the [background scrip
 
 Available web extension APIs are restricted based on the permissions key in [manifest.json](https://github.com/marklieberman/foxygestures/blob/master/src/manifest.json) so please create an issue if you require access to additional APIs.
 
-## Examples:
+### User Script Scope
 
-## Reference:
+User scripts are evaluated in the [content/commands.js](https://github.com/marklieberman/foxygestures/blob/master/src/content/commands.js) module within the frame where the gesture began. Functions passed to `executeInBackground()` are evaluated in [background/commands.js](https://github.com/marklieberman/foxygestures/blob/master/src/background/commands.js). You may invoke any of the built-in commands in each module in your user script.
 
+The following useful variables are in scope in your user script. These may be changed or renamed as the extension evolves.
 
+ - __data__: An object containing the serializable event information for the gesture. For example:
+
+```json
+data = {
+   "context":{
+      "frameUrl":"https://www.reddit.com/"
+   },
+   "element":{
+      "tag":"IMG",
+      "mediaUrl":"https://b.thumbs.redditmedia.com/NZkUwNgjHbgvcWULQwrU81FeUDQQMKDnK8mDMaparLc.jpg"
+   }
+}
+```
+
+ - __mouseDown__: A reference to the DOM element under the mouse when the gesture started.
+
+## Reference
+
+```javascript
+executeInBackground(func, args);
+```
+Executes a function in the privileged background context. `func` is a function to execute. `args` is an array of arguments to pass to `func`. This function works by serializing `func` using `Function.prototype.toString()` and sending it to the background context. You may not use any closures or references external to `func`. All values in `args` must be serializable as JSON, so you cannot use DOM references. This function returns a promise that is resolved with the return value of `func`. 
+
+Example:
+
+```javascript
+var src = data.element.mediaUrl;
+var promise = executeInBackground(src => {
+  return browser.downloads.download({ url: src });
+}, [ src ]);
+
+promise.then(downloadId => {
+  console.log('download ID is', downloadID);
+});
+```
+
+### Useful Functions
+
+```javascript
+getCurrentWindow()
+```
+Returns a promise that resolves to the currently active window.
+
+```javascript
+getCurrentWindowTabs()
+```
+Returns a promise that resolves to an array of tabs in the currently active window.
+
+```javascript
+getActiveTab(callback)
+```
+Invokes the callback passing the currently active tab as the only argument.
+
+## Examples
+
+### Open Image In New Tab
+
+```javascript
+var src = data.element.mediaUrl;
+if (src) {
+    executeInBackground(src => {
+        getActiveTab(tab => 
+            browser.tabs.create({
+                url: src,
+                index: tab.index + 1,
+                active: true
+            });
+        });
+    }, [ src ]);
+}
+```
