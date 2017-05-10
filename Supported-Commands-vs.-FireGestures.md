@@ -20,7 +20,7 @@ This article contains a list of commands from the Mapping tab of FireGestures' o
 |  ----- | ----- |
 | New Window | Implemented |
 | New Private Window | Implemented |
-| Close Window | Implemented |
+| Close Window | Not Implemented |
 | Undo Close Window | Implemented (Undo Close) |
 | Minimize Window | Implemented |
 | Maximize Window / Restore Window size | Not Implemented |
