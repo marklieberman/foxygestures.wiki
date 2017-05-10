@@ -65,8 +65,8 @@ This article contains a list of commands from the Mapping tab of FireGestures' o
 | Frame | Status |
 | ----- | ----- |
 | Show Only This Frame | Implemented |
-| Open Frame in New Window | Not Implemented |
-| Open Frame in New Tab | Not Implemented |
+| Open Frame in New Window | Implemented |
+| Open Frame in New Tab | Implemented |
 | Reload Frame | Implemented |
 | Bookmark This Frame | Not Planned |
 | Save Frame As... | Not Planned |
