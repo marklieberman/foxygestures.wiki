@@ -35,7 +35,7 @@ This article contains a list of commands from the Mapping tab of FireGestures' o
 | Previous Tab | Implemented |
 | Next Tab | Implemented |
 | Duplicate Tab | Implemented |
-| Move to New Window | Not Implemented |
+| Move to New Window | Implemented (Move Tab to New Window) |
 | Pin Tab / Unpin Tab | Not Planned |
 | Reload All Tabs | Not Planned |
 | Close Other Tabs | Not Implemented |
