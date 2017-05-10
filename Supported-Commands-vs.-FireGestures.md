@@ -38,9 +38,9 @@ This article contains a list of commands from the Mapping tab of FireGestures' o
 | Move to New Window | Implemented (Move Tab to New Window) |
 | Pin Tab / Unpin Tab | Not Planned |
 | Reload All Tabs | Not Planned |
-| Close Other Tabs | Not Implemented |
-| Close Left Tabs | Not Implemented |
-| Close Right Tabs | Not Implemented |
+| Close Other Tabs | Implemented |
+| Close Left Tabs | Implemented |
+| Close Right Tabs | Implemented |
 | Tab Groups | Not Planned |
 
 | Page | Status |
