@@ -1,4 +1,4 @@
-This article contains a list of commands from the Mapping tab of FireGestures' options. Each command has an associated status which indicates if a similar command exists or is planned in Foxy Gestures. Feel free to request any feature on this list regardless of status.
+This article contains a list of commands from the Mapping tab of FireGestures' options. Each command has an associated status which indicates if a similar command exists or is planned in Foxy Gestures. Feel free to request any feature on this list regardless of status. Note: this list does not include commands that are unique to Foxy Gestures.
 
 * Implemented - A similar commands exists in Foxy Gestures.
 * Not Implemented - This command is being considered.
