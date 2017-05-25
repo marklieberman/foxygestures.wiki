@@ -22,7 +22,7 @@ This is a feature similar to Greasemonkey that allows a user to execute user pro
 
 User scripts can only be input in the options page. The feature is not enabled until the user dismisses a warning describing the risks of self-XSS attacks. [The warning looks like this.](http://i.imgur.com/JSMBkIv.png)
 
-User scripts are evaluated using `eval()` in `content/commands.js`. When a user script requires access to privileged APIs, I provide a function called `executeInBackground()` that can be used to execute code in `background/commands.js`. This is all documented in the [wiki article on user scripts](https://github.com/marklieberman/foxygestures/wiki/User-Scripts).
+User scripts are evaluated using `eval()` in `content/commands.js`. When a user script requires access to privileged APIs, I provide a function called `executeInBackground()` that can be used to execute code in `background/commands.js` again with `eval()`. This is all documented in the [wiki article on user scripts](https://github.com/marklieberman/foxygestures/wiki/User-Scripts).
 
 There are use cases for user scripts that use privileged APIs, for example: I often use quick UD gesture mapped to a script that downloads the image under the mouse using a filename prefixed with the domain.
 
