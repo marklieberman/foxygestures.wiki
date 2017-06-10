@@ -71,13 +71,11 @@ Invokes the callback passing the currently active tab as the only argument.
 var src = data.element.mediaUrl;
 if (src) {
     executeInBackground(src => {
-        getActiveTab(tab => 
-            browser.tabs.create({
-                url: src,
-                index: tab.index + 1,
-                active: true
-            });
-        });
+        getActiveTab(tab => browser.tabs.create({
+            url: src,
+            index: tab.index + 1,
+            active: true
+        }));
     }, [ src ]);
 }
 ```
