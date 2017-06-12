@@ -103,7 +103,7 @@ Saves an image, video, or audio file to custom location in the downloads folder.
     // Capturing group 1 must be the filename.
     // Defaults
     rules.push({ name: 'Images', regex: /([^\/]+\.(gif|png|jpe?g))($|\?|#)/i, target: '%IMAGE_DIR%/%F%', erase: true });
-    rules.push({ name: 'Video', regex: /([^\/]+\.(web|mp4|mkv))($|\?|#)/i, target: '%VIDEO_DIR%/%F%' });
+    rules.push({ name: 'Video', regex: /([^\/]+\.(webm|mp4|mkv))($|\?|#)/i, target: '%VIDEO_DIR%/%F%' });
     rules.push({ name: 'Audio', regex: /([^\/]+\.(mp3|flac|m4a|aac))($|\?|#)/i, target: '%AUDIO_DIR%/%F%' });
 
     // Evaluate rules
