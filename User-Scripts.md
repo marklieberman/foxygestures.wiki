@@ -79,3 +79,65 @@ if (src) {
     }, [ src ]);
 }
 ```
+
+### Pattern Matching Quick Save
+
+Saves an image, video, or audio file to custom location in the downloads folder. Rules are evaluated in order to determine the target path and filename.
+
+```javascript
+(function () {
+    let src = data.element.mediaUrl;
+    if (!src) {
+        setStatus('Quick Save: No media found');
+        return;
+    }
+    
+    let placeholders = [], rules = [];
+    
+    // -- Define placeholders --
+    placeholders.push([ '%IMAGE_DIR%', 'Images/' ]);
+    placeholders.push([ '%VIDEO_DIR%', 'Video/' ]);
+    placeholders.push([ '%AUDIO_DIR%', 'Audio/' ]);
+    
+    // -- Define rules --
+    // Capturing group 1 must be the filename.
+    // Defaults
+    rules.push({ name: 'Images', regex: /([^\/]+\.(gif|png|jpe?g))($|\?|#)/i, target: '%IMAGE_DIR%/%F%', erase: true });
+    rules.push({ name: 'Video', regex: /([^\/]+\.(web|mp4|mkv))($|\?|#)/i, target: '%VIDEO_DIR%/%F%' });
+    rules.push({ name: 'Audio', regex: /([^\/]+\.(mp3|flac|m4a|aac))($|\?|#)/i, target: '%AUDIO_DIR%/%F%' });
+
+    // Evaluate rules
+    let match = null;
+    for (let i = 0; i < rules.length; i++) {
+        if ((match = src.match(rules[i].regex)) != null) {
+            // Evaluate placeholders
+            let filename = match[1];
+            placeholders.push([ '%F%', filename ]);
+            let target = placeholders.reduce((target, placeholder) => target.replace(placeholder[0], placeholder[1]), rules[i].target);
+            
+            // -- Privileged operation begin --
+            return executeInBackground((rule, src, target) => { 
+                // Start the download
+                return browser.downloads.download({ url: src, filename: target }).then(id => {
+                    if (rule.erase) {
+                        // Remove the download from history on completion
+                        let listener = (downloadDelta) => {
+                            if ((downloadDelta.id === id) && (downloadDelta.state.current !== 'in_progress')) {
+                                browser.downloads.onChanged.removeListener(listener);
+                                browser.downloads.erase({ id: downloadDelta.id });
+                            }
+                        };
+                        browser.downloads.onChanged.addListener(listener);
+                    }
+                });
+            }, [ rules[i], src, target ])
+            // -- Privileged operation end --
+                .then(x => setStatus('Quick Save: Saved "' + filename + '" using ' + rules[i].name))
+                .catch(err => setStatus('Quick Save: Failed to save "' + filename + ': ' + err));
+        }
+    }
+    
+    setStatus('Quick Save: No matching rule');
+    return;
+}());
+```
