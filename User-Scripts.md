@@ -32,7 +32,7 @@ Note: the following changes were introduced in 1.0.7:
 
 * `data.element.href` is now `data.element.linkHref` in includes the href attribute of any enclosing &lt;a&gt; tag, not just the href of the element under the gesture.
 
-* `data.element.mediaUrl` is now and object called `data.element.mediaInfo` with _source_ and _type_ attributes. The type attribute is only populated if specified, such as in HTML5 audio and video elements. It may be used to infer a file type from extensionless source URLs.
+* `data.element.mediaUrl` is now an object called `data.element.mediaInfo` with _source_ and _type_ attributes. The type attribute is only populated if specified, such as in HTML5 audio and video elements. It may be used to infer a file type from extensionless source URLs.
 
 ## Reference
 
