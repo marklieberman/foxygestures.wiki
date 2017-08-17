@@ -19,12 +19,20 @@ data = {
    },
    "element":{
       "tag":"IMG",
-      "mediaUrl":"https://b.thumbs.redditmedia.com/NZkUwNgjHbgvcWULQwrU81FeUDQQMKDnK8mDMaparLc.jpg"
+      "mediaInfo":{
+          "source":"https://b.thumbs.redditmedia.com/NZkUwNgjHbgvcWULQwrU81FeUDQQMKDnK8mDMaparLc.jpg"
+      }
    }
 }
 ```
 
  - __mouseDown__: A reference to the DOM element under the mouse when the gesture started.
+
+Note: the following changes were introduced in 1.0.7:
+
+* `data.element.href` is now `data.element.linkHref` in includes the href attribute of any enclosing &lt;a&gt; tag, not just the href of the element under the gesture.
+
+* `data.element.mediaUrl` is now and object called `data.element.mediaInfo` with _source_ and _type_ attributes. The type attribute is only populated if specified, such as in HTML5 audio and video elements. It may be used to infer a file type from extensionless source URLs.
 
 ## Reference
 
@@ -36,7 +44,7 @@ Executes a function in the privileged background context. `func` is a function t
 Example:
 
 ```javascript
-var src = data.element.mediaUrl;
+var src = data.element.mediaInfo && data.element.mediaInfo.source;
 var promise = executeInBackground(src => {
   return browser.downloads.download({ url: src });
 }, [ src ]);
@@ -68,7 +76,7 @@ Invokes the callback passing the currently active tab as the only argument.
 ### Open Image In New Tab
 
 ```javascript
-var src = data.element.mediaUrl;
+var src = data.element.mediaInfo && data.element.mediaInfo.source;
 if (src) {
     executeInBackground(src => {
         getActiveTab(tab => browser.tabs.create({
@@ -86,7 +94,7 @@ Saves an image, video, or audio file to custom location in the downloads folder.
 
 ```javascript
 (function () {
-    let src = data.element.mediaUrl;
+    let src = data.element.mediaInfo && data.element.mediaInfo.source;
     if (!src) {
         setStatus('Quick Save: No media found');
         return;
