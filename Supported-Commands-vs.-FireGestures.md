@@ -53,8 +53,8 @@ This article contains a list of commands from the Mapping tab of FireGestures' o
 | Zoom - Reset | Not Planned |
 | Scroll to Top | Implemented | 
 | Scroll to Bottom | Implemented |
-| Page Up | Not Planned |
-| Page Down | Not Planned |
+| Page Up | Planned (Scroll Up) |
+| Page Down | Planned (Scroll Down) |
 | Bookmark this Page | Not Planned |
 | Save Page As... | Not Planned |
 | View Page Source | Not Planned |
