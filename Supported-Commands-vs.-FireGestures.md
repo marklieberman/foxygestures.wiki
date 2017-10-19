@@ -9,7 +9,7 @@ This article contains a list of commands from the Mapping tab of FireGestures' o
 | Back | Implemented (History Back) |
 | Forward | Implemented (History Forward) |
 | Reload | Implemented |
-| Reload (Skip Cache) | Not Planned |
+| Reload (Skip Cache) | Implemented |
 | Stop | Not Planned |
 | Home | Not Planned |
 | Go Upper Level | Not Implemented |
