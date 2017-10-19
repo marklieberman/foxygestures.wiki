@@ -26,7 +26,9 @@ data = {
 }
 ```
 
- - __mouseDown__: A reference to the DOM element under the mouse when the gesture started.
+ - __mouseDown__: A reference to the first mousedown event in the gesture.
+
+ - __mouseDown.target__: A reference to the DOM element under the mouse when the gesture started.
 
 Note: the following changes were introduced in 1.0.7:
 
