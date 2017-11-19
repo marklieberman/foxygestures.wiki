@@ -48,7 +48,7 @@ if (data.element.linkHref) {
 }
 ```
 
-Copy URL to Clipboard
+### Copy URL to Clipboard
 ```js
 let src = data.element && data.element.linkHref;
 if (src) {
