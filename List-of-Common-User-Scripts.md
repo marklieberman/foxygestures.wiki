@@ -16,36 +16,17 @@ data.element.linkHref = 'http://www.reddit.com';
 executeInBackground(data => commandOpenLinkInNewForegroundTab(data), [ data ]);
 ```
 
-### Hybrid: Open Link/New Tab in a New Foreground Tab
+### Maximize/Restore Window
 ```js
-if (data.element.linkHref) { 
-    executeInBackground(data => commandOpenLinkInNewForegroundTab(data), [ data ]); 
-} else { 
-    executeInBackground(data => commandNewTab(data), [ data ]); 
-}
-```
-
-### Hybrid: Search Text/Open Link in a New Foreground Tab
-```js
-// Note: in this script we replace the linkHref property on the event data so we can re-use the built in open link command.
-
-let selectedText = window.getSelection().toString();
-if (selectedText) {
-    // Check if the selection looks like a hyperlink.
-    if (/\s*https?:\/\//.test(selectedText)) {
-        // Open the link in a new foreground tab.
-        data.element.linkHref = selectedText.trim();
-        executeInBackground(data => commandOpenLinkInNewForegroundTab(data), [ data ]);
-    } else {
-        // Search for the selected text in a new foreground tab.
-        data.element.linkHref = 'https://encrypted.google.com/search?q=' + encodeURIComponent(selectedText);
-        executeInBackground(data => commandOpenLinkInNewForegroundTab(data), [ data ]);
-    }
-} else
-if (data.element.linkHref) {
-    // Open the link in a new foreground tab.
-    executeInBackground(data => commandOpenLinkInNewForegroundTab(data), [ data ]);
-}
+executeInBackground(() => {
+    browser.windows.getCurrent().then(win => {
+        if (win.state === 'maximized') {
+            browser.windows.update(win.id, { state: 'normal' });
+        } else {
+            browser.windows.update(win.id, { state: 'maximized' });
+        }
+    })
+})
 ```
 
 ### Copy URL to Clipboard
@@ -77,5 +58,37 @@ if (src) {
     
     // Update status text for gesture.
     setStatus('Copied: ' + src);
+}
+```
+
+### Hybrid: Open Link/New Tab in a New Foreground Tab
+```js
+if (data.element.linkHref) { 
+    executeInBackground(data => commandOpenLinkInNewForegroundTab(data), [ data ]); 
+} else { 
+    executeInBackground(data => commandNewTab(data), [ data ]); 
+}
+```
+
+### Hybrid: Search Text/Open Link in a New Foreground Tab
+```js
+// Note: in this script we replace the linkHref property on the event data so we can re-use the built in open link command.
+
+let selectedText = window.getSelection().toString();
+if (selectedText) {
+    // Check if the selection looks like a hyperlink.
+    if (/\s*https?:\/\//.test(selectedText)) {
+        // Open the link in a new foreground tab.
+        data.element.linkHref = selectedText.trim();
+        executeInBackground(data => commandOpenLinkInNewForegroundTab(data), [ data ]);
+    } else {
+        // Search for the selected text in a new foreground tab.
+        data.element.linkHref = 'https://encrypted.google.com/search?q=' + encodeURIComponent(selectedText);
+        executeInBackground(data => commandOpenLinkInNewForegroundTab(data), [ data ]);
+    }
+} else
+if (data.element.linkHref) {
+    // Open the link in a new foreground tab.
+    executeInBackground(data => commandOpenLinkInNewForegroundTab(data), [ data ]);
 }
 ```
