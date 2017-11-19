@@ -10,7 +10,7 @@ This is required to support New Tab, Open in New Tab, etc. commands and for User
 
 __Access recently closed tabs__
 
-This is required to support commands like Undo Close and for User Scripts. This is the [sessions](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/sessions) permissions in manifest.json. 
+This is required to support Undo Close command and for User Scripts. This is the [sessions](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/sessions) permissions in manifest.json. 
 
 __Download files and read and modify the browsers download history__
 
