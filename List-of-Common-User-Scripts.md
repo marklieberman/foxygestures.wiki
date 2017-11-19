@@ -61,12 +61,21 @@ if (src) {
 }
 ```
 
-### Hybrid: Open Link/New Tab in a New Foreground Tab
+### Hybrid: Open Link/New Tab
 ```js
 if (data.element.linkHref) { 
     executeInBackground(data => commandOpenLinkInNewForegroundTab(data), [ data ]); 
 } else { 
     executeInBackground(data => commandNewTab(data), [ data ]); 
+}
+```
+
+### Hybrid: Open Link/New Window
+```js
+if (data.element.linkHref) { 
+    executeInBackground(data => commandOpenLinkInNewWindow(data), [ data ]); 
+} else { 
+    executeInBackground(data => commandNewWindow(data), [ data ]); 
 }
 ```
 
