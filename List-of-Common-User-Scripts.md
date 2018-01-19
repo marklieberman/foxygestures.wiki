@@ -101,3 +101,42 @@ if (data.element.linkHref) {
     executeInBackground(data => commandOpenLinkInNewForegroundTab(data), [ data ]);
 }
 ```
+
+### Collapse all nodes in the tabs tree of the Tree Style Tabs addon
+User script by orthoceros.
+```js
+//First, gather any needed page context information in-sync in the page JS environment:
+var pageContext = data; //page-level context info provided by FoxyGestures; not really needed in case of this "collapse all tabs" command.
+    
+//Forward page context information to the browser background JS environment:
+executeInBackground(pageContext => {(async function collapseAllTabsInActiveWindow() {
+    //Initialize: collect active window and get its tree structure from the TST API:
+        //console.log(pageContext);
+        let activeWindow = await browser.windows.getCurrent({populate: false});
+        let treeInfo4activeWindow = await browser.runtime.sendMessage('treestyletab@piro.sakura.ne.jp', {
+          type: 'get-tree',
+          window: activeWindow.id
+        });
+        //console.log(treeInfo4activeWindow)
+    //Define tree traversal function:
+        function collapseRecursivelyFromLastToFirst(aTSTtabsArray) {
+            for (var ti = aTSTtabsArray.length-1; ti >=0; ti -= 1) {
+                //traverse descendants first:
+                    if(aTSTtabsArray[ti].children && aTSTtabsArray[ti].children.length>0) {
+                        collapseRecursivelyFromLastToFirst(aTSTtabsArray[ti].children);
+                    }
+                //Collapse current node, if not already collapsed:
+                    let bAlreadyCollapsed = aTSTtabsArray[ti].states.includes("subtree-collapsed");
+                    if(!bAlreadyCollapsed) {
+                        //console.log("collapsing tab "+ aTSTtabsArray[ti].id);
+                        browser.runtime.sendMessage('treestyletab@piro.sakura.ne.jp', {
+                    	    type: 'collapse-tree',
+                    		tab:  aTSTtabsArray[ti].id
+                    	});
+                    }
+            }
+        }
+    //Start traversal:
+        collapseRecursivelyFromLastToFirst(treeInfo4activeWindow);
+})()}, [pageContext]); //executeInBackground and call the async function there.
+```
