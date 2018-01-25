@@ -20,7 +20,7 @@ __Input data to the clipboard__
 
 Required for Copy URL (coming soon, see [#97](https://github.com/marklieberman/foxygestures/issues/97)) command and User Scripts. This is the [clipboardWrite](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Interact_with_the_clipboard) permission in manifest.json.
 
-__Read and modify bookmarks_
+__Read and modify bookmarks__
 
 Required for Bookmark URL command.
 
