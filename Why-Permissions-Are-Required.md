@@ -4,6 +4,10 @@ __Access your data for all websites__
 
 Foxy Gestures injects some JavaScript into every webpage you visit to capture mouse events. This is required to support mouse gestures. As a consequence of this, Foxy Gestures can theoretically read any cookies, local storage, or form inputs on the page. This is the [<all_urls> pattern](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/match_patterns) for content_scripts in manifest.json.
 
+__Read and modify browser settings__
+
+Required to modify contextmenu event for OSX/Linux support and to read the homepage URL for Go Home command. This is the [browserSettings](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browserSettings) permission in manifest.json.
+
 __Access browser tabs__
 
 This is required to support New Tab, Open in New Tab, etc. commands and for User Scripts. This is the [tabs](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/tabs) permission in manifest.json.
@@ -23,7 +27,3 @@ Required for Copy URL (coming soon, see [#97](https://github.com/marklieberman/f
 __Read and modify bookmarks__
 
 Required for Bookmark URL command. This is the [bookmarks](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/bookmarks) permission in manifest.json.
-
-__Read and modify browser settings__
-
-Required to modify contextmenu event for OSX/Linux support and to read the homepage URL for Go Home command. This is the [browserSettings](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browserSettings) permission in manifest.json.
