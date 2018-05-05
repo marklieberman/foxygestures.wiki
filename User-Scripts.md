@@ -19,9 +19,8 @@ data = {
    },
    "element":{
       "tag":"IMG",
-      "mediaInfo":{
-          "source":"https://b.thumbs.redditmedia.com/NZkUwNgjHbgvcWULQwrU81FeUDQQMKDnK8mDMaparLc.jpg"
-      }
+      "mediaSource": "https://b.thumbs.redditmedia.com/NZkUwNgjHbgvcWULQwrU81FeUDQQMKDnK8mDMaparLc.jpg",
+      "mediaType": "image/jpg"
    }
 }
 ```
