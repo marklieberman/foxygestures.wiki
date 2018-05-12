@@ -16,6 +16,11 @@ __Access recently closed tabs__
 
 This is required to support Undo Close command and for User Scripts. This is the [sessions](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/sessions) permissions in manifest.json. 
 
+### Optional Permissions
+
+Beginning with version 1.1.1 and Firefox 60, the following permissions are optional. They will only be requested if you assign a command that requires the permission. These permissions can be managed in the More Preferences tab.
+
+
 __Download files and read and modify the browsers download history__
 
 Required for Save As/Save Now commands and for User Scripts. This is the [downloads](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/downloads) permission in manifest.json.
