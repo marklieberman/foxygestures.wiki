@@ -35,6 +35,16 @@ Note: the following changes were introduced in 1.0.7:
 
 * `data.element.mediaUrl` is now an object called `data.element.mediaInfo` with _source_ and _type_ attributes. The type attribute is only populated if specified, such as in HTML5 audio and video elements. It may be used to infer a file type from extensionless source URLs.
 
+## Repeatable Wheel and Chord Gestures
+
+By default, a wheel or chord gesture can only be performed once and then the gesture is complete. (This ensures that the gesture state is cleaned up if the active tab changes.) If you want to repeat the gesture without releasing all buttons, you can end your user script like so:
+
+```js
+// Allow the wheel or chord gesture to repeat.
+var result = { repeat: true };
+result;
+```
+
 ## Reference
 
 ```javascript
