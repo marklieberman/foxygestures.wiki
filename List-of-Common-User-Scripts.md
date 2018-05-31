@@ -140,3 +140,41 @@ executeInBackground(pageContext => {(async function collapseAllTabsInActiveWindo
         collapseRecursivelyFromLastToFirst(treeInfo4activeWindow);
 })()}, [pageContext]); //executeInBackground and call the async function there.
 ```
+
+### Enlarge or Reduce Image Size
+Set SCALE to a value less then 1 for reduce and greater than 1 for enlarge.
+```js
+const SCALE = 1.5;
+
+var node = mouseDown.target;
+if (node instanceof HTMLImageElement) {
+    if (!node.hasAttribute("width")) {
+        node.setAttribute("width", node.naturalWidth);
+    }
+    if (!node.hasAttribute("height")) {
+        node.setAttribute("height", node.naturalHeight);
+    }
+    
+    // Remove styles that override the width and height attributes.
+    if (node.style.width !== '') {
+        node.style.width = '';
+    }
+    if (node.style.maxWidth !== '') {
+        node.style.maxWidth = '';
+    }
+    if (node.style.height !== '') {
+        node.style.height = '';
+    }
+    if (node.style.maxHeight !== '') {
+        node.style.maxHeight = '';
+    }
+    
+    node.width = node.width * SCALE;
+    node.height = node.height * SCALE;
+    
+}
+
+// Allow repetition when used with wheel or chord gestures.
+var result = { repeat: true };
+result;
+```
