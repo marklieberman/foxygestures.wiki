@@ -21,7 +21,7 @@ This article contains a list of commands from the Mapping tab of FireGestures' o
 | New Window | Implemented |
 | New Private Window | Implemented |
 | Close Window | Not Implemented |
-| Undo Close Window | Implemented (Undo Close) |
+| Undo Close Window | Implemented (Undo Close Window) |
 | Minimize Window | Implemented |
 | Maximize Window / Restore Window size | Not Implemented |
 | Full Screen | Not Implemented |
@@ -31,7 +31,7 @@ This article contains a list of commands from the Mapping tab of FireGestures' o
 | New Tab | Implemented |
 | Close Tab | Implemented (Close Tab) |
 | Close Tab / Close Window | Implemented (Close Tab) |
-| Undo Close Tab | Implemented (Undo Close) |
+| Undo Close Tab | Implemented (Undo Close Tab) |
 | Previous Tab | Implemented |
 | Next Tab | Implemented |
 | Duplicate Tab | Implemented |
@@ -75,12 +75,12 @@ This article contains a list of commands from the Mapping tab of FireGestures' o
 
 | Link | Status |
 | ----- | ----- |
-| Open Link in New Tab (Background Tab) | Not Implemented |
-| Open Link in New Tab (Foreground Tab) | Implemented (Open Link in New Tab) |
+| Open Link in New Tab (Background Tab) | Implemented (Open Link in New Background Tab) |
+| Open Link in New Tab (Foreground Tab) | Implemented (Open Link in New Foreground Tab) |
 | Open Link in New Window | Implemented |
 | Open Link in New Private Window | Implemented |
 | Bookmark This Link | Not Planned |
-| Save Link As... | Not Implemented |
+| Save Link As... | Implemented |
 
 | Image | Status |
 | ----- | ----- |
