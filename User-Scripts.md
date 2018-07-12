@@ -29,11 +29,11 @@ data = {
 
  - __mouseDown.target__: A reference to the DOM element under the mouse when the gesture started.
 
-Note: the following changes were introduced in 1.0.7:
+ - __data.element.linkHref__ is the href attribute of any enclosing &lt;a&gt; tag, not just the href of the element under the gesture..
 
-* `data.element.href` is now `data.element.linkHref` in includes the href attribute of any enclosing &lt;a&gt; tag, not just the href of the element under the gesture.
+- __data.element.mediaSource__ is the src attribute of any media element (img,video,audio,etc.) under the mouse.
 
-* `data.element.mediaUrl` is now an object called `data.element.mediaInfo` with _source_ and _type_ attributes. The type attribute is only populated if specified, such as in HTML5 audio and video elements. It may be used to infer a file type from extensionless source URLs.
+- __data.element.mediaType__is the mime type of any media element under the mouse. Only populated if specified, such as in HTML5 audio and video elements. It may be used to infer a file type from extensionless source URLs.
 
 ## Repeatable Wheel and Chord Gestures
 
