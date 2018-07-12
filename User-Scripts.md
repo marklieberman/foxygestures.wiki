@@ -33,7 +33,7 @@ data = {
 
 - __data.element.mediaSource__ is the src attribute of any media element (img,video,audio,etc.) under the mouse.
 
-- __data.element.mediaType__is the mime type of any media element under the mouse. Only populated if specified, such as in HTML5 audio and video elements. It may be used to infer a file type from extensionless source URLs.
+- __data.element.mediaType__ is the mime type of any media element under the mouse. Only populated if specified, such as in HTML5 audio and video elements. It may be used to infer a file type from extensionless source URLs.
 
 ## Repeatable Wheel and Chord Gestures
 
